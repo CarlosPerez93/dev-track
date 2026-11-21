@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { logout } from "@/features/auth/actions";
 import { requireUser } from "@/lib/auth";
 
@@ -12,6 +13,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <button className="underline">Cerrar sesión</button>
         </form>
       </header>
+      <nav aria-label="Navegación principal" className="flex flex-wrap gap-4 border-b py-3">
+        <Link href="/dashboard">Dashboard</Link>
+        <Link href="/clients">Clientes</Link>
+        <Link href="/projects">Proyectos</Link>
+      </nav>
       {children}
     </div>
   );

@@ -13,6 +13,7 @@ Copy-Item .env.example .env
 Edita `.env`: establece una contraseña local en `POSTGRES_PASSWORD` y en
 `DATABASE_URL`, codificada para URL si incluye caracteres especiales. Genera un
 valor aleatorio para `AUTH_SECRET` con `npx auth secret` o un generador seguro.
+`AUTH_URL` debe coincidir con la URL utilizada para acceder a la aplicación.
 
 ```powershell
 docker compose up -d
@@ -34,6 +35,9 @@ El seed solo admite la base local de Compose y no se ejecuta en producción.
 Crea una cuenta demo con correo `demo@devtrack.local` y contraseña
 `DevTrackDemo2026!`; son credenciales públicas exclusivamente para desarrollo.
 Repetir el seed conserva los datos existentes del usuario demo.
+Tras iniciar sesión, las secciones Clientes y Proyectos permiten crear y editar
+registros. No se pueden eliminar clientes con proyectos ni proyectos con
+contribuciones; las tarifas admiten EUR o USD y hasta dos decimales.
 
 ## Verificación
 
