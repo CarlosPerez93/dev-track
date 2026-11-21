@@ -11,7 +11,8 @@ Copy-Item .env.example .env
 ```
 
 Edita `.env`: establece una contraseña local en `POSTGRES_PASSWORD` y en
-`DATABASE_URL`, codificada para URL si incluye caracteres especiales.
+`DATABASE_URL`, codificada para URL si incluye caracteres especiales. Genera un
+valor aleatorio para `AUTH_SECRET` con `npx auth secret` o un generador seguro.
 
 ```powershell
 docker compose up -d
