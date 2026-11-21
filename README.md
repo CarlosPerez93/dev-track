@@ -22,6 +22,18 @@ npm run dev
 Abre http://localhost:3000. PostgreSQL usa el puerto local 5433 para evitar
 conflictos con instalaciones existentes. No uses credenciales reales en `.env.example`.
 
+## Base de datos y demo
+
+```powershell
+npm run db:migrate
+npm run db:seed
+```
+
+El seed solo admite la base local de Compose y no se ejecuta en producción.
+Crea una cuenta demo con correo `demo@devtrack.local` y contraseña
+`DevTrackDemo2026!`; son credenciales públicas exclusivamente para desarrollo.
+Repetir el seed conserva los datos existentes del usuario demo.
+
 ## Verificación
 
 ```powershell
@@ -29,6 +41,25 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+```
+
+Las pruebas de integración requieren una base PostgreSQL local separada llamada
+`devtrack_test`. La primera vez:
+
+```powershell
+docker compose exec -T db createdb -U devtrack devtrack_test
+```
+
+En cada sesión de PowerShell, carga la URL de prueba desde `.env`, aplica las
+migraciones y ejecuta las pruebas:
+
+```powershell
+$line = Get-Content .env | Where-Object { $_ -like 'DATABASE_URL=*' }
+$env:TEST_DATABASE_URL = $line.Substring('DATABASE_URL='.Length) -replace '/devtrack$', '/devtrack_test'
+$env:DATABASE_URL = $env:TEST_DATABASE_URL
+npx prisma migrate deploy
+npm run test:integration
+Remove-Item Env:DATABASE_URL
 ```
 
 La aplicación se desarrolla por fases; consulta `PLAN.md` para su estado.

@@ -80,7 +80,7 @@ Navegación lateral: Dashboard, Contribuciones, Proyectos, Clientes, Suscripcion
 ## Fases y criterios de terminado
 
 - [x] **Fase 0 — Fundamentos.** Preparar Next.js, TypeScript, Tailwind, lint, typecheck, Vitest, scripts, Docker/PostgreSQL local, `.env.example` y README mínimo. Terminado: la app arranca en local, los comandos de calidad y una prueba inicial pertinente pasan, y el entorno está documentado.
-- [ ] **Fase 1 — Modelo y seed.** Definir esquema Prisma, migración inicial, cliente de base y seed reproducible; 1 usuario demo, 3 clientes, 5 proyectos, 3 suscripciones (Claude Max, Cursor Pro, GitHub Copilot) y 30 contribuciones realistas distribuidas entre agentes. El seed debe ser seguro de repetir, no borrar datos ajenos ni ejecutarse automáticamente en producción. Terminado: migración y seed funcionan en base local aislada, se verifican cantidades y relaciones y pasan comprobaciones de fase.
+- [x] **Fase 1 — Modelo y seed.** Definir esquema Prisma, migración inicial, cliente de base y seed reproducible; 1 usuario demo, 3 clientes, 5 proyectos, 3 suscripciones (Claude Max, Cursor Pro, GitHub Copilot) y 30 contribuciones realistas distribuidas entre agentes. El seed debe ser seguro de repetir, no borrar datos ajenos ni ejecutarse automáticamente en producción. Terminado: migración y seed funcionan en base local aislada, se verifican cantidades y relaciones y pasan comprobaciones de fase.
 - [ ] **Fase 2 — Autenticación y aislamiento.** Registro/login/logout, hash de contraseña, guard de sesión y agentes iniciales. Terminado: login y registro funcionan; rutas protegidas rechazan sesiones ausentes; pruebas verifican aislamiento y acceso cruzado denegado.
 - [ ] **Fase 3 — Clientes y proyectos.** CRUD, validación, estados y restricciones de borrado y propiedad. Terminado: flujo UI completo persiste; relaciones inválidas, referencias ajenas y borrados con dependencias se rechazan con pruebas.
 - [ ] **Fase 4 — Suscripciones y agentes.** Gestión de ambos, vínculo opcional y finalización; advertencia sobre impacto histórico. Terminado: UI y pruebas cubren creación, edición, vínculo, finalización, permisos y restricciones.
@@ -104,3 +104,5 @@ Al completar todas las fases: comandos exactos verificados para levantar la app 
 ## Decisiones
 
 Registrar aquí durante la ejecución cualquier desviación aprobada respecto a este plan y su motivo. Las decisiones anteriores fueron acordadas durante la planeación y no son desviaciones de la ejecución.
+
+- Fase 1: se fija `effect` 3.22.5 mediante override para corregir una vulnerabilidad de la dependencia transitiva de Prisma; generación, migraciones y pruebas se verificaron con esa versión.

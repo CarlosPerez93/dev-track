@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  passwordHash  String
+  createdAt     DateTime       @default(now())
+  clients       Client[]
+  projects      Project[]
+  subscriptions Subscription[]
+  agents        Agent[]
+  contributions Contribution[]
+}
+
+model Client {
+  id              String    @id @default(cuid())
+  userId          String
+  name            String
+  contact         String?
+  hourlyRateCents Int?
+  currency        String?
+  createdAt       DateTime  @default(now())
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projects        Project[]
+
+  @@unique([id, userId])
+  @@index([userId])
+}
+
+model Project {
+  id            String         @id @default(cuid())
+  userId        String
+  clientId      String
+  name          String
+  status        String         @default("active")
+  repoUrl       String?
+  stack         String[]
+  createdAt     DateTime       @default(now())
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  client        Client         @relation(fields: [clientId, userId], references: [id, userId], onDelete: Restrict)
+  contributions Contribution[]
+
+  @@unique([id, userId])
+  @@index([clientId])
+  @@index([userId])
+}
+
+model Subscription {
+  id               String    @id @default(cuid())
+  userId           String
+  provider         String
+  plan             String
+  monthlyCostCents Int
+  currency         String
+  renewalDate      DateTime  @db.Date
+  startedAt        DateTime  @db.Date
+  endedAt          DateTime? @db.Date
+  createdAt        DateTime  @default(now())
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agents           Agent[]
+
+  @@unique([id, userId])
+  @@index([userId])
+}
+
+model Agent {
+  id             String         @id @default(cuid())
+  userId         String
+  subscriptionId String?
+  name           String
+  isDefault      Boolean        @default(false)
+  createdAt      DateTime       @default(now())
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription   Subscription?  @relation(fields: [subscriptionId, userId], references: [id, userId], onDelete: Restrict)
+  contributions  Contribution[]
+
+  @@unique([id, userId])
+  @@index([userId])
+  @@index([subscriptionId])
+}
+
+model Contribution {
+  id           String   @id @default(cuid())
+  userId       String
+  projectId    String
+  agentId      String
+  model        String
+  taskType     String
+  description  String
+  minutesSaved Int?
+  commitUrl    String?
+  date         DateTime @db.Date
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project      Project  @relation(fields: [projectId, userId], references: [id, userId], onDelete: Restrict)
+  agent        Agent    @relation(fields: [agentId, userId], references: [id, userId], onDelete: Restrict)
+
+  @@index([userId, date])
+  @@index([projectId])
+  @@index([agentId])
+}
