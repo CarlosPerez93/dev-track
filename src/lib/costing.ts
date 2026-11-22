@@ -13,8 +13,12 @@ export type CostUsage = {
   count: number;
 };
 
+export function isValidMonth(month: string) {
+  return /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(month);
+}
+
 export function monthBounds(month: string) {
-  if (!/^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+  if (!isValidMonth(month)) {
     throw new Error("El mes debe tener el formato AAAA-MM.");
   }
   const start = new Date(`${month}-01T00:00:00.000Z`);

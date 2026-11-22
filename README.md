@@ -41,10 +41,14 @@ contribuciones; las tarifas admiten EUR o USD y hasta dos decimales.
 En Suscripciones y Agentes se pueden registrar planes, finalizar suscripciones
 indicando una fecha de fin y vincular agentes. No se pueden eliminar agentes con
 contribuciones. Cambiar precios, vigencias o vínculos alterará los cálculos
-históricos cuando esté disponible el dashboard de costos.
+históricos del dashboard de costos.
 En Contribuciones se registra, edita y elimina trabajo, y se filtra por
 proyecto, agente, tipo y fechas UTC. El formulario recuerda el último proyecto
 y agente utilizados en este navegador para cada usuario.
+El Dashboard permite elegir un mes UTC y consultar uso y costos estimados por
+proyecto y cliente. Cada suscripción activa durante cualquier día del mes se
+reparte por número de contribuciones; si no tiene uso, aparece como «Sin
+asignar». Las monedas se muestran por separado y no se convierten.
 
 ## Verificación
 
