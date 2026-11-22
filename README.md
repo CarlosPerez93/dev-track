@@ -42,6 +42,9 @@ En Suscripciones y Agentes se pueden registrar planes, finalizar suscripciones
 indicando una fecha de fin y vincular agentes. No se pueden eliminar agentes con
 contribuciones. Cambiar precios, vigencias o vínculos alterará los cálculos
 históricos cuando esté disponible el dashboard de costos.
+En Contribuciones se registra, edita y elimina trabajo, y se filtra por
+proyecto, agente, tipo y fechas UTC. El formulario recuerda el último proyecto
+y agente utilizados en este navegador para cada usuario.
 
 ## Verificación
 

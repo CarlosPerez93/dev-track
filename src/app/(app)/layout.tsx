@@ -15,6 +15,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       </header>
       <nav aria-label="Navegación principal" className="flex flex-wrap gap-4 border-b py-3">
         <Link href="/dashboard">Dashboard</Link>
+        <Link href="/contributions">Contribuciones</Link>
         <Link href="/clients">Clientes</Link>
         <Link href="/projects">Proyectos</Link>
         <Link href="/subscriptions">Suscripciones</Link>
