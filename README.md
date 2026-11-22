@@ -18,6 +18,8 @@ valor aleatorio para `AUTH_SECRET` con `npx auth secret` o un generador seguro.
 ```powershell
 docker compose up -d
 npm install
+npm run db:migrate
+npm run db:seed
 npm run dev
 ```
 
@@ -75,7 +77,12 @@ $env:TEST_DATABASE_URL = $line.Substring('DATABASE_URL='.Length) -replace '/devt
 $env:DATABASE_URL = $env:TEST_DATABASE_URL
 npx prisma migrate deploy
 npm run test:integration
+npx playwright install chromium
+npm run test:e2e
 Remove-Item Env:DATABASE_URL
 ```
+
+Las pruebas E2E levantan un servidor temporal en el puerto 3127, crean cuentas
+de prueba únicas y las eliminan al terminar. No utilizan la base de desarrollo.
 
 La aplicación se desarrolla por fases; consulta `PLAN.md` para su estado.

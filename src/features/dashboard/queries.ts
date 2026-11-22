@@ -60,10 +60,17 @@ export async function getDashboard(userId: string, month: string) {
       if (!name) throw new Error("No se encontró el cliente del costo.");
       return { ...item, name };
     });
+    const totals = new Map<string, number>();
+    for (const item of [...costs.clients, ...costs.unassigned]) {
+      const cents = (totals.get(item.currency) ?? 0) + item.cents;
+      if (!Number.isSafeInteger(cents)) throw new Error("El total de costos excede el límite permitido.");
+      totals.set(item.currency, cents);
+    }
     return {
       contributions, minutes,
       agents: sort(byAgent.values()), projects: sort(byProject.values()), clients: sort(byClient.values()),
       projectCosts, clientCosts, unassigned: costs.unassigned,
+      totals: [...totals].map(([currency, cents]) => ({ currency, cents })),
     };
   }, { isolationLevel: "RepeatableRead" });
 }

@@ -60,6 +60,9 @@ it("recalcula el histórico con vínculos y precios actuales, aislado por usuari
   expect(dashboard.agents).toEqual([{ id: agent.id, name: "Agente", contributions: 2 }]);
   expect(dashboard.projects).toEqual([{ id: project.id, name: "Proyecto", contributions: 2 }]);
   expect(dashboard.clients).toEqual([{ id: client.id, name: "Cliente", contributions: 2 }]);
+  expect(dashboard.totals).toEqual(expect.arrayContaining([
+    { currency: "USD", cents: 101 }, { currency: "EUR", cents: 200 },
+  ]));
   expect(dashboard.projectCosts).toEqual([{
     projectId: project.id, clientId: client.id, name: "Proyecto", clientName: "Cliente", currency: "USD", cents: 101,
   }]);
