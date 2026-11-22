@@ -38,6 +38,10 @@ Repetir el seed conserva los datos existentes del usuario demo.
 Tras iniciar sesión, las secciones Clientes y Proyectos permiten crear y editar
 registros. No se pueden eliminar clientes con proyectos ni proyectos con
 contribuciones; las tarifas admiten EUR o USD y hasta dos decimales.
+En Suscripciones y Agentes se pueden registrar planes, finalizar suscripciones
+indicando una fecha de fin y vincular agentes. No se pueden eliminar agentes con
+contribuciones. Cambiar precios, vigencias o vínculos alterará los cálculos
+históricos cuando esté disponible el dashboard de costos.
 
 ## Verificación
 
